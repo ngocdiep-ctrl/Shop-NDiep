@@ -56,6 +56,68 @@ a {
   color: #f9a8d4;
 }
 
+/* ---------- Banner ưu đãi ---------- */
+.hero-wrap {
+  margin-bottom: 2rem;
+}
+
+.hero-spread {
+  background: radial-gradient(circle at 85% 15%, #f9a8d4 0, transparent 40%), #1b4332;
+  color: #fff;
+  border-radius: 1.25rem;
+  padding: 2.5rem 2.25rem;
+}
+
+.kicker-italic {
+  font-style: italic;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  color: #fbcfe8;
+  margin-bottom: 0.5rem;
+}
+
+.hero-text h1 {
+  font-size: 1.875rem;
+  line-height: 1.25;
+  max-width: 36rem;
+}
+
+.hero-blurb {
+  color: #d8f3dc;
+  line-height: 1.7;
+  max-width: 34rem;
+  margin: 0.75rem 0 1.25rem;
+}
+
+.btn.hero-btn {
+  display: inline-flex;
+  padding: 0.7rem 1.6rem;
+  background: #f9a8d4;
+  color: #1b4332;
+}
+
+.btn.hero-btn:hover {
+  background: #fbcfe8;
+}
+
+.promise-strip {
+  display: flex;
+  justify-content: space-around;
+  gap: 0.5rem 1rem;
+  flex-flow: row wrap;
+  margin-top: 0.75rem;
+  padding: 0.7rem 1rem;
+  border-radius: 0.75rem;
+  background: #e6f0ea;
+  color: #2d6a4f;
+  font-size: 0.85rem;
+}
+
+/* Header dính trên đầu nên chừa khoảng khi cuộn tới #products */
+#products {
+  scroll-margin-top: 5rem;
+}
+
 /* ---------- Danh sách sản phẩm ---------- */
 main {
   padding: 32px 0;
@@ -145,5 +207,13 @@ main {
 @media (max-width: 600px) {
   .nav {
     display: none;
+  }
+
+  .hero-spread {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .hero-text h1 {
+    font-size: 1.4rem;
   }
 }
