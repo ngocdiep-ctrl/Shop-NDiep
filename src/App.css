@@ -188,6 +188,24 @@ main {
   display: block;
 }
 
+/* Khung ảnh giữ vị trí cho nhãn Hết hàng nằm đè lên ảnh */
+.bloom-frame {
+  position: relative;
+}
+
+.sold-out-tag {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  background: rgba(190, 24, 93, 0.9);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.25rem 0.7rem;
+  border-radius: 0.4rem;
+}
+
 .product-body {
   padding: 16px;
   display: flex;
@@ -220,6 +238,12 @@ main {
 
 .btn:hover {
   background: #1b4332;
+}
+
+.btn:disabled,
+.btn:disabled:hover {
+  background: #a3b1aa;
+  cursor: not-allowed;
 }
 
 /* ---------- Footer ---------- */
