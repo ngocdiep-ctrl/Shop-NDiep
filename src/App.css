@@ -113,6 +113,38 @@ a {
   font-size: 0.85rem;
 }
 
+/* ---------- Danh mục hoa ---------- */
+.atelier-index {
+  margin-bottom: 2rem;
+}
+
+.index-grid {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 0.75rem;
+}
+
+.index-cell {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  background: #fff;
+  border: 1px solid #cfe5d8;
+  border-radius: 0.6rem;
+  padding: 0.6rem 1.1rem;
+}
+
+.cell-num {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #be185d;
+}
+
+.cell-name {
+  font-weight: 600;
+  color: #1b4332;
+}
+
 /* Header dính trên đầu nên chừa khoảng khi cuộn tới #products */
 #products {
   scroll-margin-top: 5rem;
