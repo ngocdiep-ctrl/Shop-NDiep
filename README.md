@@ -22,7 +22,7 @@ Tiệm hoa tươi **Shop-NDiep** xây dựng bằng **React + TypeScript + Vite*
     │   ├── format.ts         # formatPrice
     │   ├── product.ts        # getCategories, filterProducts
     │   └── cart.ts           # 5 hàm giỏ hàng, luôn trả mảng mới
-    ├── App.tsx               # Trang chủ: 3 khu hoa dùng filterProducts
+    ├── App.tsx               # Trang chủ: 3 khu hoa + khu sắp hết hàng (1-5 bó)
     ├── App.css
     └── main.tsx
 ```

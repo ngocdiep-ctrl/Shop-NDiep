@@ -30,3 +30,23 @@ export function filterProducts(
   const dir = filter.sort === "asc" ? 1 : -1;
   return [...kept].sort((a, b) => (a.price - b.price) * dir);
 }
+
+// Hoa có giá nằm trong đoạn [min, max]; nhập ngược min/max vẫn hiểu đúng
+export function searchByPriceRange(
+  products: Product[],
+  min: number,
+  max: number
+): Product[] {
+  const lo = Math.min(min, max);
+  const hi = Math.max(min, max);
+  return products.filter(({ price }) => lo <= price && price <= hi);
+}
+
+// Đếm số mẫu hoa theo từng danh mục, ví dụ { "Hoa hồng": 3 }
+export function groupByCategory(products: Product[]): Record<string, number> {
+  const tally: Record<string, number> = {};
+  for (const { category } of products) {
+    tally[category] = (tally[category] || 0) + 1;
+  }
+  return tally;
+}
