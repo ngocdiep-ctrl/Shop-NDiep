@@ -13,8 +13,8 @@ Tiệm hoa tươi **Shop-NDiep** xây dựng bằng **React + TypeScript + Vite*
     │   ├── Banner.tsx        # Khối ưu đãi đầu trang
     │   ├── CategoryList.tsx  # Danh mục hoa đánh số
     │   ├── Header.tsx        # Thanh điều hướng, nút mở giỏ kèm số lượng
-    │   ├── SearchBar.tsx     # Lab 3: ô tìm, chọn danh mục, sắp xếp (có kiểm soát)
-    │   ├── CartPanel.tsx     # Lab 3: giỏ hàng tăng/giảm/xóa, tổng tiền
+    │   ├── SearchBar.tsx     # Lab 3: ô tìm, danh mục, sắp xếp, lọc còn hàng
+    │   ├── CartPanel.tsx     # Lab 3: giỏ tăng/giảm/xóa, Xóa hết, tổng tiền
     │   ├── ProductCard.tsx   # Thẻ hoa: giá formatPrice, nhãn Hết hàng
     │   ├── ProductList.tsx   # Lưới hoa tự co giãn
     │   └── Footer.tsx        # Chân trang

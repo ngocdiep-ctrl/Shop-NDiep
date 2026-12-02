@@ -90,7 +90,7 @@ a {
 }
 
 .btn.hero-btn {
-  display: inline-flex;
+  display: inline-grid;
   padding: 0.7rem 1.6rem;
   background: #f9a8d4;
   color: #1b4332;
@@ -125,7 +125,7 @@ a {
 }
 
 .index-cell {
-  display: inline-flex;
+  display: flex;
   align-items: baseline;
   gap: 0.5rem;
   background: #fff;
@@ -294,6 +294,21 @@ main section + section {
   border-radius: 0.75rem;
 }
 
+.instock-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  color: #1b4332;
+  cursor: pointer;
+}
+
+.instock-toggle input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: #2d6a4f;
+}
+
 /* nút giỏ hàng trên header giờ là <button> */
 button.cart-link {
   border: none;
@@ -359,7 +374,7 @@ button.cart-link {
 }
 
 .qty {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 0.35rem;
 }
@@ -398,6 +413,27 @@ button.cart-link {
 
 .cart-total > strong {
   color: #be185d;
+}
+
+.cart-panel .empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.empty-bag-btn {
+  padding: 0.6rem;
+  border: 1px solid #be185d;
+  border-radius: 0.5rem;
+  background: none;
+  color: #be185d;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.empty-bag-btn:hover {
+  background: #fdf2f8;
 }
 
 /* ---------- Footer ---------- */

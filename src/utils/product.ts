@@ -7,6 +7,7 @@ export type ProductFilter = {
   category?: string;
   maxPrice?: number;
   sort?: SortOrder;
+  inStockOnly?: boolean; // true: bỏ hoa hết hàng
 };
 
 export function getCategories(products: Product[]): string[] {
@@ -23,7 +24,8 @@ export function filterProducts(
     (p) =>
       p.name.toLowerCase().includes(needle) &&
       (!filter.category || p.category === filter.category) &&
-      (filter.maxPrice === undefined || p.price <= filter.maxPrice)
+      (filter.maxPrice === undefined || p.price <= filter.maxPrice) &&
+      (!filter.inStockOnly || p.stock > 0)
   );
 
   if (!filter.sort) return kept;
