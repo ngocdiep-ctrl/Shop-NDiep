@@ -1,4 +1,4 @@
-# Shop-NDiep – Lab 01-B và Lab 02
+# Shop-NDiep – Lab 01-B đến Lab 03
 
 Tiệm hoa tươi **Shop-NDiep** xây dựng bằng **React + TypeScript + Vite** cho học phần *Công nghệ lập trình hiện đại*.
 
@@ -12,7 +12,9 @@ Tiệm hoa tươi **Shop-NDiep** xây dựng bằng **React + TypeScript + Vite*
     ├── components/
     │   ├── Banner.tsx        # Khối ưu đãi đầu trang
     │   ├── CategoryList.tsx  # Danh mục hoa đánh số
-    │   ├── Header.tsx        # Thanh điều hướng & giỏ hàng
+    │   ├── Header.tsx        # Thanh điều hướng, nút mở giỏ kèm số lượng
+    │   ├── SearchBar.tsx     # Lab 3: ô tìm, chọn danh mục, sắp xếp (có kiểm soát)
+    │   ├── CartPanel.tsx     # Lab 3: giỏ hàng tăng/giảm/xóa, tổng tiền
     │   ├── ProductCard.tsx   # Thẻ hoa: giá formatPrice, nhãn Hết hàng
     │   ├── ProductList.tsx   # Lưới hoa tự co giãn
     │   └── Footer.tsx        # Chân trang
@@ -22,7 +24,7 @@ Tiệm hoa tươi **Shop-NDiep** xây dựng bằng **React + TypeScript + Vite*
     │   ├── format.ts         # formatPrice
     │   ├── product.ts        # getCategories, filterProducts
     │   └── cart.ts           # 5 hàm giỏ hàng, luôn trả mảng mới
-    ├── App.tsx               # Trang chủ: 3 khu hoa + khu sắp hết hàng (1-5 bó)
+    ├── App.tsx               # Giữ state giỏ hàng & bộ lọc, khu sắp hết hàng (1-5 bó)
     ├── App.css
     └── main.tsx
 ```
