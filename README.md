@@ -23,7 +23,7 @@
     │   └── Footer.tsx       # Chân trang
     ├── context/             # Lab 4: CartContext & lưu trữ localStorage
     ├── hooks/               # Lab 4: Custom hook useCart
-    ├── pages/               # Lab 4: HomePage, ProductDetailPage, CartPage, AboutPage, NotFoundPage
+    ├── pages/               # Lab 4: HomePage, ProductDetailPage, CategoryPage, CartPage, AboutPage, NotFoundPage
     ├── services/            # Lab 4: productService (fetch /data/products.json)
     ├── data/products.ts
     └── utils/               # format.ts, product.ts, cart.ts

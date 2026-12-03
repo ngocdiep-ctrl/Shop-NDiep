@@ -145,6 +145,12 @@ a {
   color: #1b4332;
 }
 
+/* BTVN Lab 4: mỗi danh mục là link sang /category/:name */
+.index-cell:hover {
+  border-color: #2d6a4f;
+  background: #ecfdf3;
+}
+
 /* Header dính trên đầu nên chừa khoảng khi cuộn tới #products */
 #products {
   scroll-margin-top: 5rem;
@@ -383,6 +389,10 @@ main section + section {
   font-weight: 600;
 }
 
+.crumb-row {
+  margin-bottom: 1rem;
+}
+
 .crumb-link:hover {
   text-decoration: underline dotted;
 }
@@ -439,6 +449,15 @@ main section + section {
 .detail-actions .btn {
   margin-block-start: 0;
   padding: 0.65rem 1.6rem;
+}
+
+.kind-link {
+  align-self: flex-start;
+  text-decoration: underline dotted;
+}
+
+.related-block {
+  margin-top: 2.5rem;
 }
 
 .soldout-pill {

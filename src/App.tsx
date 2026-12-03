@@ -3,6 +3,7 @@ import "./App.css";
 import Layout from "./components/Layout";
 import AboutPage from "./pages/AboutPage";
 import CartPage from "./pages/CartPage";
+import CategoryPage from "./pages/CategoryPage";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
 import ProductDetailPage from "./pages/ProductDetailPage";
@@ -10,6 +11,7 @@ import ProductDetailPage from "./pages/ProductDetailPage";
 // bảng đường dẫn -> trang, gom một chỗ cho dễ thêm bớt
 const pages = [
   { path: "products/:id", page: <ProductDetailPage /> },
+  { path: "category/:name", page: <CategoryPage /> },
   { path: "cart", page: <CartPage /> },
   { path: "about", page: <AboutPage /> },
 ];
