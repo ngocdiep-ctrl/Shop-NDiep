@@ -1,28 +1,29 @@
+import { Link } from "react-router";
 import type { Product } from "../data/products";
+import { useCart } from "../hooks/useCart";
 import { formatPrice } from "../utils/format";
 
-type Props = {
-  product: Product;
-  onAdd: (product: Product) => void;
-};
-
-export default function ProductCard({ product, onAdd }: Props) {
+export default function ProductCard({ product }: { product: Product }) {
+  const { addItem } = useCart();
   const soldOut = product.stock === 0;
+  const href = `/products/${product.id}`;
 
   return (
-    <div className="product-card">
-      <div className="bloom-frame">
+    <article className="product-card">
+      <Link to={href} className="bloom-frame">
         <img src={product.image} alt={product.name} />
         {soldOut && <span className="sold-out-tag">Hết hàng</span>}
-      </div>
+      </Link>
       <div className="product-body">
         <span className="product-category">{product.category}</span>
-        <h3>{product.name}</h3>
+        <Link to={href}>
+          <h3>{product.name}</h3>
+        </Link>
         <p className="product-price">{formatPrice(product.price)}</p>
-        <button type="button" className="btn" disabled={soldOut} onClick={() => onAdd(product)}>
+        <button type="button" className="btn" disabled={soldOut} onClick={() => addItem(product)}>
           {soldOut ? "Tạm hết hoa" : "Thêm vào giỏ"}
         </button>
       </div>
-    </div>
+    </article>
   );
 }

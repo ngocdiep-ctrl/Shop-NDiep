@@ -309,70 +309,7 @@ main section + section {
   accent-color: #2d6a4f;
 }
 
-/* nút giỏ hàng trên header giờ là <button> */
-button.cart-link {
-  border: none;
-  background: none;
-  color: inherit;
-  font-family: inherit;
-  font-size: 1rem;
-  cursor: pointer;
-}
-
-/* ---------- Lab 3: khung giỏ hàng bên phải ---------- */
-.cart-panel {
-  position: fixed;
-  inset: 64px 0 0 auto;
-  width: min(23rem, 100%);
-  background: #fff;
-  border-left: 1px solid #e6f0ea;
-  box-shadow: -0.5rem 0 1.5rem rgba(27, 67, 50, 0.14);
-  padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  overflow: auto;
-  z-index: 20;
-}
-
-.cart-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: #1b4332;
-}
-
-.icon-btn {
-  width: 2rem;
-  height: 2rem;
-  border: none;
-  border-radius: 50%;
-  background: #e6f0ea;
-  color: #1b4332;
-  cursor: pointer;
-}
-
-.cart-list {
-  list-style-type: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.cart-item {
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  align-items: center;
-  gap: 0.6rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px dashed #cfe5d8;
-}
-
-.cart-item p {
-  font-size: 0.85rem;
-  color: #be185d;
-}
-
+/* ---------- Nút số lượng, nút xóa ---------- */
 .qty {
   display: flex;
   align-items: center;
@@ -402,26 +339,6 @@ button.cart-link {
   cursor: pointer;
 }
 
-.cart-total {
-  margin-block-start: auto;
-  padding-top: 0.75rem;
-  border-top: 2px solid #1b4332;
-  display: flex;
-  justify-content: space-between;
-  font-size: 1.05rem;
-}
-
-.cart-total > strong {
-  color: #be185d;
-}
-
-.cart-panel .empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.9rem;
-}
-
 .empty-bag-btn {
   padding: 0.6rem;
   border: 1px solid #be185d;
@@ -434,6 +351,147 @@ button.cart-link {
 
 .empty-bag-btn:hover {
   background: #fdf2f8;
+}
+
+/* ---------- Lab 4: menu, trạng thái tải ---------- */
+.nav a.active {
+  color: #f9a8d4;
+  border-bottom: 2px solid #f9a8d4;
+  padding-bottom: 0.2rem;
+}
+
+.product-body a:hover h3 {
+  color: #2d6a4f;
+}
+
+.status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 3rem 1rem;
+  text-align: center;
+  line-height: 1.65;
+}
+
+.status.error {
+  color: #b42318;
+}
+
+.crumb-link {
+  color: #2d6a4f;
+  font-weight: 600;
+}
+
+.crumb-link:hover {
+  text-decoration: underline dotted;
+}
+
+/* ---------- Lab 4: trang chi tiết ---------- */
+.detail {
+  display: grid;
+  grid-template-columns: minmax(16rem, 26rem) 1fr;
+  gap: 2.5rem;
+  padding: 2rem;
+  background: #fff;
+  border: 1px solid #e6f0ea;
+  border-radius: 1rem;
+}
+
+.detail img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 0.75rem;
+}
+
+.detail-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  line-height: 1.65;
+}
+
+.detail-info h1 {
+  color: #1b4332;
+  line-height: 1.25;
+}
+
+.detail-price {
+  font-size: 1.5rem;
+}
+
+.detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.detail-actions input {
+  width: 4.5rem;
+  padding: 0.55rem;
+  border: 1px solid #cfe5d8;
+  border-radius: 0.5rem;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.detail-actions .btn {
+  margin-block-start: 0;
+  padding: 0.65rem 1.6rem;
+}
+
+.soldout-pill {
+  align-self: flex-start;
+  padding: 0.3rem 0.9rem;
+  border-radius: 1rem;
+  background: #fde2e1;
+  color: #b42318;
+  font-weight: 600;
+}
+
+/* ---------- Lab 4: bảng giỏ hàng ---------- */
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.cart-table :is(th, td) {
+  padding: 0.85rem 1rem;
+  text-align: start;
+  border-bottom: 1px solid #e6f0ea;
+}
+
+.cart-table th {
+  background: #e6f0ea;
+  color: #1b4332;
+  font-size: 0.85rem;
+}
+
+.cart-table a:hover {
+  color: #2d6a4f;
+  text-decoration: underline dotted;
+}
+
+.cart-summary {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.cart-summary strong {
+  font-size: 1.2rem;
+  color: #be185d;
+}
+
+.cart-summary .btn {
+  margin-block-start: 0;
+  padding: 0.65rem 1.4rem;
 }
 
 /* ---------- Footer ---------- */
@@ -457,5 +515,10 @@ button.cart-link {
 
   .hero-text h1 {
     font-size: 1.4rem;
+  }
+
+  .detail {
+    grid-template-columns: 1fr;
+    padding: 1.25rem;
   }
 }
