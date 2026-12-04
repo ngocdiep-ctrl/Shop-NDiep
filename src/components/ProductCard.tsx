@@ -14,12 +14,13 @@ export default function ProductCard({ product }: { product: Product }) {
         <img src={product.image} alt={product.name} />
         {soldOut && <span className="sold-out-tag">Hết hàng</span>}
       </Link>
-      <div className="product-body">
-        <span className="product-category">{product.category}</span>
-        <Link to={href}>
+
+      <div className="bloom-info">
+        <span className="bloom-kind">{product.category}</span>
+        <Link to={href} className="bloom-name">
           <h3>{product.name}</h3>
         </Link>
-        <p className="product-price">{formatPrice(product.price)}</p>
+        <p className="bloom-price">{formatPrice(product.price)}</p>
         <button type="button" className="btn" disabled={soldOut} onClick={() => addItem(product)}>
           {soldOut ? "Tạm hết hoa" : "Thêm vào giỏ"}
         </button>

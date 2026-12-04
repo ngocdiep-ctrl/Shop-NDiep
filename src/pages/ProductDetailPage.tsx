@@ -35,20 +35,36 @@ function DetailView({ product, related }: { product: Product; related: Product[]
         </Link>
       </div>
 
-      <div className="container detail">
-        <img src={product.image} alt={product.name} />
+      <div className="container stem-layout">
+        <div className="stem-photo">
+          <img src={product.image} alt={product.name} />
+        </div>
 
-        <div className="detail-info">
-          <Link to={`/category/${encodeURIComponent(product.category)}`} className="product-category kind-link">
+        <div className="stem-info">
+          <Link to={`/category/${encodeURIComponent(product.category)}`} className="bloom-kind kind-link">
             {product.category}
           </Link>
           <h1>{product.name}</h1>
-          <p className="product-price detail-price">{formatPrice(product.price)}</p>
-          <p>{product.description}</p>
-          <p>Còn lại {product.stock} mẫu trong ngày</p>
+          <p className="bloom-price stem-price">{formatPrice(product.price)}</p>
+          <p className="stem-desc">{product.description}</p>
+
+          <div className="care-notes">
+            <div>
+              <span>Tình trạng hoa</span>
+              <strong>Còn lại {product.stock} mẫu trong ngày</strong>
+            </div>
+            <div>
+              <span>Chăm sóc</span>
+              <strong>Thay nước sạch mỗi 2 ngày, đặt nơi thoáng mát</strong>
+            </div>
+            <div>
+              <span>Quà tặng kèm</span>
+              <strong>Thiệp viết tay & gói giấy lụa cao cấp</strong>
+            </div>
+          </div>
 
           {product.stock > 0 ? (
-            <div className="detail-actions">
+            <div className="stem-actions">
               <input
                 type="number"
                 min={1}

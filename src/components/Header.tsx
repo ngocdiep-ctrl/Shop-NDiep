@@ -6,19 +6,25 @@ export default function Header() {
 
   return (
     <header className="header">
-      <div className="container header-inner">
-        <Link to="/" className="logo">
-          Shop<span>NDiep</span>
-        </Link>
+      <div className="container masthead-row">
         <nav className="nav">
           <NavLink to="/" end>
-            Trang chủ
+            Bộ sưu tập
           </NavLink>
-          <NavLink to="/about">Giới thiệu</NavLink>
+          <NavLink to="/about">Về Atelier</NavLink>
         </nav>
-        <Link to="/cart" className="cart-link">
-          🛒 Giỏ hàng ({count})
+
+        <Link to="/" className="logo">
+          <span className="logo-serif">Shop · NDiep</span>
+          <span className="logo-tagline">FLORAL ATELIER</span>
         </Link>
+
+        <div className="masthead-end">
+          <Link to="/cart" className="bag-link">
+            <span>TÚI HOA</span>
+            <span className="bag-count">({count})</span>
+          </Link>
+        </div>
       </div>
     </header>
   );

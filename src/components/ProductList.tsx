@@ -9,13 +9,13 @@ type Props = {
 export default function ProductList({ title, items }: Props) {
   return (
     <section className="container">
-      <h2 className="section-title">
+      <h2 className="block-heading">
         {title} <small>({items.length})</small>
       </h2>
       {items.length === 0 ? (
         <p className="empty">Không tìm thấy mẫu hoa phù hợp.</p>
       ) : (
-        <div className="product-grid">
+        <div className="bloom-grid">
           {items.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
