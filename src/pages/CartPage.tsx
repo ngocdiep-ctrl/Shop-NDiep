@@ -86,9 +86,9 @@ export default function CartPage() {
           </div>
 
           <div className="tally-actions">
-            <button type="button" className="btn" disabled>
-              Đặt hàng (buổi 7)
-            </button>
+            <Link to="/checkout" className="btn tally-checkout">
+              Đặt hàng
+            </Link>
             <button type="button" className="empty-bag-btn" onClick={emptyCart}>
               Xóa hết
             </button>

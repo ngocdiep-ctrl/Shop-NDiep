@@ -2,13 +2,15 @@ import { Link, useParams } from "react-router";
 import ProductList from "../components/ProductList";
 import type { Product } from "../data/products";
 import { useRemote } from "../hooks/useRemote";
-import { getProducts } from "../services/productService";
-import { filterProducts } from "../utils/product";
+import { getCategories, getProducts } from "../services/productService";
 
-// Không có mẫu nào mang tên danh mục này thì coi như danh mục không tồn tại, trả null
+// URL mang tên danh mục còn API lọc theo id, nên phải tra id trước. Không thấy tên thì trả null.
 async function loadByCategoryName(name: string): Promise<Product[] | null> {
-  const items = filterProducts(await getProducts(), { category: name });
-  return items.length ? items : null;
+  const match = (await getCategories()).find((c) => c.name === name);
+  if (!match) return null;
+  // shortcut: chỉ lấy 50 mẫu đầu (giới hạn của API); danh mục lớn hơn thì thêm phân trang
+  const { items } = await getProducts({ categoryId: match.id, limit: 50 });
+  return items;
 }
 
 export default function CategoryPage() {

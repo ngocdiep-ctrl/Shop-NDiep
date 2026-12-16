@@ -4,16 +4,21 @@ import ProductList from "../components/ProductList";
 import type { Product } from "../data/products";
 import { useCart } from "../hooks/useCart";
 import { useRemote } from "../hooks/useRemote";
-import { getProducts } from "../services/productService";
+import { getProductById, getProducts } from "../services/productService";
 import { formatPrice } from "../utils/format";
 
-// Tải cả danh sách một lần: vừa tìm mẫu đang xem, vừa lấy tối đa 3 mẫu cùng danh mục
+const NO_PHOTO = "https://placehold.co/600x750?text=Shop-NDiep";
+
 async function loadWithRelated(id: number) {
-  const all = await getProducts();
-  const product = all.find((p) => p.id === id);
-  const related = product
-    ? all.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 3)
-    : [];
+  const product = await getProductById(id);
+  let related: Product[] = [];
+  if (product.categoryId) {
+    // lấy 4 mẫu cùng danh mục rồi bỏ chính mẫu đang xem; lỗi thì chỉ ẩn khu này
+    related = await getProducts({ categoryId: product.categoryId, limit: 4 }).then(
+      ({ items }) => items.filter((p) => p.id !== product.id),
+      () => []
+    );
+  }
   return { product, related };
 }
 
@@ -37,7 +42,7 @@ function DetailView({ product, related }: { product: Product; related: Product[]
 
       <div className="container stem-layout">
         <div className="stem-photo">
-          <img src={product.image} alt={product.name} />
+          <img src={product.image || NO_PHOTO} alt={product.name} />
         </div>
 
         <div className="stem-info">
@@ -87,7 +92,7 @@ function DetailView({ product, related }: { product: Product; related: Product[]
 
       {related.length > 0 && (
         <div className="related-block">
-          <ProductList title="Sản phẩm tương tự" items={related} />
+          <ProductList title="Sản phẩm cùng danh mục" items={related} />
         </div>
       )}
     </>
@@ -100,10 +105,10 @@ export default function ProductDetailPage() {
 
   if (loading) return <p className="container status">Đang trải hoa lên bàn...</p>;
 
-  if (!data?.product) {
+  if (!data) {
     return (
       <div className="container status">
-        <p>{error || "Mẫu hoa này không còn trong cửa hàng."}</p>
+        <p className="error">{error || "Mẫu hoa này không còn trong cửa hàng."}</p>
         <Link to="/" className="crumb-link">
           ← Về trang chủ
         </Link>

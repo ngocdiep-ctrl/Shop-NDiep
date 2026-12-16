@@ -3,6 +3,8 @@ import type { Product } from "../data/products";
 import { useCart } from "../hooks/useCart";
 import { formatPrice } from "../utils/format";
 
+const NO_PHOTO = "https://placehold.co/400x500?text=Shop-NDiep";
+
 export default function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart();
   const soldOut = product.stock === 0;
@@ -11,7 +13,7 @@ export default function ProductCard({ product }: { product: Product }) {
   return (
     <article className="product-card">
       <Link to={href} className="bloom-frame">
-        <img src={product.image} alt={product.name} />
+        <img src={product.image || NO_PHOTO} alt={product.name} />
         {soldOut && <span className="sold-out-tag">Hết hàng</span>}
       </Link>
 

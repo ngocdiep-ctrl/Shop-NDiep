@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { getErrorMessage } from "../services/api";
 
 type Settled<T> = { key: string; data: T | null; error: string };
 
@@ -10,7 +11,7 @@ export function useRemote<T>(key: string, loader: () => Promise<T>) {
     let stale = false;
     loader().then(
       (data) => !stale && setSettled({ key, data, error: "" }),
-      (err: Error) => !stale && setSettled({ key, data: null, error: err.message })
+      (err) => !stale && setSettled({ key, data: null, error: getErrorMessage(err) })
     );
     return () => {
       stale = true;

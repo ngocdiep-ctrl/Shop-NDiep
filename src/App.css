@@ -872,6 +872,211 @@ main {
   }
 }
 
+/* == Phần thêm cho Lab 7 == */
+.tally-checkout {
+  display: block;
+  text-align: center;
+}
+
+.is-refreshing {
+  opacity: 0.55;
+  transition: opacity 200ms;
+}
+
+.error {
+  color: var(--rose-antique);
+}
+
+.pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 3rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  color: var(--sage-muted);
+}
+
+.pager button {
+  padding: 0.625rem 1.25rem;
+  border: 1px solid var(--moss-deep);
+  border-radius: 0.125rem;
+  background: none;
+  color: var(--moss-deep);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: background 200ms, color 200ms;
+}
+
+.pager button:hover:not(:disabled) {
+  background: var(--moss-deep);
+  color: #fff;
+}
+
+.pager button:disabled {
+  border-color: var(--stone-line);
+  color: #b7beb9;
+  cursor: not-allowed;
+}
+
+.delivery-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21.25rem;
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 3.5rem;
+}
+
+.delivery-form,
+.recap-card,
+.recipient-card {
+  background: var(--paper);
+  border: 1px solid var(--stone-line);
+  padding: 2rem;
+}
+
+.delivery-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+}
+
+.delivery-form h2,
+.recap-card h3 {
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.delivery-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  font-size: 0.6562rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--sage-muted);
+}
+
+.delivery-form input,
+.delivery-form textarea {
+  border: none;
+  border-bottom: 1px solid #b8c2ba;
+  border-radius: 0;
+  background: none;
+  padding: 0.5rem 0.125rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--moss-deep);
+  outline: none;
+  resize: vertical;
+}
+
+.delivery-form input:focus,
+.delivery-form textarea:focus {
+  border-bottom-color: var(--moss-deep);
+}
+
+.delivery-form [aria-invalid="true"] {
+  border-bottom-color: var(--rose-antique);
+}
+
+.delivery-form small.error {
+  font-size: 0.75rem;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.form-alert {
+  padding: 0.625rem 0.875rem;
+  background: #fff1f2;
+}
+
+.recap-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.recap-card p {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--sage-muted);
+}
+
+.recap-card .recap-total {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--stone-line);
+  color: var(--moss-deep);
+  font-weight: 600;
+}
+
+.recap-total strong {
+  color: var(--rose-antique);
+}
+
+.thanks-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 3.5rem;
+}
+
+.thanks-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.thanks-head h2 {
+  font-size: 2.25rem;
+  font-weight: 600;
+}
+
+.recipient-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.recipient-card p {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.recipient-card span {
+  font-size: 0.6562rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--sage-muted);
+}
+
+.ledger-table tfoot td {
+  font-weight: 700;
+  border-top: 1px solid var(--stone-line);
+}
+
+.thanks-btn {
+  align-self: center;
+}
+
+@media (max-width: 56.25rem) {
+  .delivery-layout,
+  .recipient-card {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* chữ hoa cho các nhãn nhỏ */
 .nav a,
 .arch-caption,
@@ -883,6 +1088,9 @@ main {
 .soldout-pill,
 .ledger-table th,
 .text-action,
-.empty-bag-btn {
+.empty-bag-btn,
+.pager button,
+.delivery-form label,
+.recipient-card span {
   text-transform: uppercase;
 }
