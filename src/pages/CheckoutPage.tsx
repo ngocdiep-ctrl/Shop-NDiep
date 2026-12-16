@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link, useNavigate } from "react-router";
+import { useAuth } from "../hooks/useAuth";
 import { useCart } from "../hooks/useCart";
 import { getErrorMessage } from "../services/api";
 import { placeOrder } from "../services/orderService";
@@ -41,7 +42,8 @@ const EMPTY_VALUES: Values = { customerName: "", phone: "", address: "" };
 export default function CheckoutPage() {
   const { items, total, emptyCart } = useCart();
   const navigate = useNavigate();
-  const [values, setValues] = useState<Values>(EMPTY_VALUES);
+  const { user } = useAuth();
+  const [values, setValues] = useState<Values>({ ...EMPTY_VALUES, customerName: user?.fullName ?? "" });
   const [problems, setProblems] = useState<Partial<Values>>({});
   const [sending, setSending] = useState(false);
   const [failure, setFailure] = useState("");

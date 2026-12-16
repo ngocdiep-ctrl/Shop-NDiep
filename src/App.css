@@ -107,6 +107,9 @@ a {
 .masthead-end {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
 }
 
 .bag-link {
@@ -1093,4 +1096,112 @@ main {
 .delivery-form label,
 .recipient-card span {
   text-transform: uppercase;
+}
+
+/* == Tài khoản và quản trị == */
+.account-strip {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.75rem;
+  white-space: nowrap; /* tên dài thì cả dải xuống dòng trên nút túi hoa, không vỡ từng chữ */
+}
+
+.account-strip .greeting {
+  color: var(--sage-muted);
+  font-style: italic;
+}
+
+.account-strip a:hover {
+  color: var(--rose-antique);
+}
+
+.auth-card {
+  max-width: 30rem;
+  margin-bottom: 3.5rem;
+}
+
+.auth-switch {
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.auth-switch a {
+  color: var(--rose-antique);
+  text-decoration: underline;
+}
+
+.page-heading {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.admin-tabs a.active {
+  border-bottom: 2px solid var(--rose-antique);
+}
+
+.delivery-form select,
+.filter-line select,
+.ledger-table select {
+  border: none;
+  border-bottom: 1px solid #b8c2ba;
+  background: none;
+  padding: 0.5rem 0.125rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: var(--moss-deep);
+}
+
+.ledger-table select:disabled {
+  color: var(--sage-muted);
+  cursor: not-allowed;
+}
+
+.filter-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-size: 0.75rem;
+}
+
+.admin-form,
+.pw-form {
+  margin-bottom: 2rem;
+}
+
+.pw-form {
+  max-width: 28rem;
+  margin-top: 2.5rem;
+}
+
+.note-ok {
+  color: var(--moss-mid);
+  background: #eef5f0;
+}
+
+.form-buttons,
+.row-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.btn-ghost {
+  background: none;
+  color: var(--moss-deep);
+}
+
+.btn-ghost:hover {
+  background: #eef1ee;
+  border-color: var(--moss-deep);
 }

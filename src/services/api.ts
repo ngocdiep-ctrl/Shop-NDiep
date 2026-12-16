@@ -6,6 +6,26 @@ export const api = axios.create({
   timeout: 10000,
 });
 
+export const TOKEN_KEY = "shopmini-token";
+
+// Gắn token (nếu có) vào mọi request
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
+// Token hết hạn: request có mang token mà bị 401 thì bỏ token và về trang đăng nhập.
+// /auth/me lúc mở app do AuthProvider tự xử lý, /auth/login sai mật khẩu chỉ là báo lỗi, nên bỏ qua cả hai.
+api.interceptors.response.use(undefined, (err) => {
+  const sentToken = !!err.config?.headers?.Authorization;
+  if (axios.isAxiosError(err) && err.response?.status === 401 && sentToken && !["/auth/me", "/auth/login"].includes(err.config?.url ?? "")) {
+    localStorage.removeItem(TOKEN_KEY);
+    if (location.pathname !== "/login") location.assign("/login");
+  }
+  return Promise.reject(err);
+});
+
 // Lấy câu thông báo lỗi dễ hiểu từ lỗi axios
 export function getErrorMessage(err: unknown): string {
   if (axios.isAxiosError(err)) {

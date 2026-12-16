@@ -16,3 +16,21 @@ export async function getCategories(): Promise<Category[]> {
   const res = await api.get<Category[]>("/categories");
   return res.data;
 }
+
+export interface ProductInput {
+  name: string;
+  price: number;
+  stock: number;
+  categoryId: number;
+  image: string;
+  description: string;
+}
+
+export async function saveProduct(input: ProductInput, id?: number): Promise<Product> {
+  const res = id ? await api.put<Product>(`/products/${id}`, input) : await api.post<Product>("/products", input);
+  return res.data;
+}
+
+export async function removeProduct(id: number): Promise<void> {
+  await api.delete(`/products/${id}`);
+}

@@ -1,37 +1,67 @@
-# Shop-NDiep – Lab 01-B đến Lab 04
+# Shop-NDiep – front-end tiệm hoa tươi (Lab 1 đến Lab 8)
 
-Ứng dụng tiệm hoa tươi **Shop-NDiep** đa trang xây dựng bằng **React + TypeScript + React Router + Context API** cho học phần *Công nghệ lập trình hiện đại*.
+Trang web bán hoa **Shop-NDiep** viết bằng React 19 + TypeScript + Vite cho môn *Công nghệ lập trình hiện đại*.
+Lab 1–4 chạy với dữ liệu giả trong máy, từ Lab 7 lấy hoa và đặt đơn qua API của
+[Shop-NDiep-server](https://github.com/ngocdiep-ctrl/shop-NDiep-server), Lab 8 có đăng nhập và trang quản trị cho chủ tiệm.
 
-## Cấu trúc thư mục
+## Chạy thử
+
+1. Bật back-end trước (xem README của Shop-NDiep-server), mặc định ở `http://localhost:4000`.
+2. Tạo file `.env` từ `.env.example`. Server chạy cổng khác thì sửa `VITE_API_URL` cho khớp.
+3. Cài và chạy:
+
+   ```bash
+   npm install
+   npm run dev
+   ```
+
+4. Mở `http://localhost:5173`. Tài khoản chủ tiệm tạo bằng lệnh `npm run create-admin` bên server.
+
+Kiểm tra trước khi nộp: `npm run lint` (oxlint) và `npm run build`.
+
+## Mỗi buổi làm gì
+
+| Buổi | Nội dung chính |
+|---|---|
+| Lab 1 | Trang chủ, Banner ưu đãi, danh mục hoa, thẻ hoa có nhãn hết hàng |
+| Lab 2 | Thư mục `utils` (định dạng giá, lọc hoa, hàm giỏ), `playground/` thực hành ES6, khu hoa sắp hết |
+| Lab 3 | Ô tìm hoa, chọn danh mục, sắp xếp giá, giỏ hoa thêm/bớt/xóa |
+| Lab 4 | React Router (Layout + Outlet), CartContext lưu giỏ vào localStorage, trang chi tiết, `/category/:name` |
+| Lab 7 | axios gọi API thật, bộ lọc nằm trên URL, phân trang từ server, form đặt hoa và trang cảm ơn |
+| Lab 8 | Đăng ký, đăng nhập, giữ phiên bằng JWT, chặn trang theo vai trò, quản trị mẫu hoa và đơn hàng, đổi mật khẩu |
+
+## Lab 8: đăng nhập và quản trị
+
+- **Token:** lưu ở `localStorage` (khóa `shopmini-token`). Interceptor của axios tự gắn `Authorization: Bearer ...`.
+  Gặp 401 thì xóa token và chuyển về `/login`, trừ lúc đang hỏi `/auth/me` ở trang công khai
+  (token hỏng ở trang chủ thì chỉ bị xóa, khách vẫn xem hoa bình thường).
+- **AuthContext:** mở trang là hỏi `/auth/me` để lấy lại người dùng, nhờ vậy F5 không bị đăng xuất.
+- **RequireAuth:** bọc các route cần đăng nhập. Chưa đăng nhập thì sang `/login` và nhớ trang đang vào,
+  đăng nhập (hoặc đăng ký) xong quay lại đúng trang đó, ví dụ đang đặt hoa thì về `/checkout`.
+  Khách vào trang admin thì thấy dòng "Bạn không có quyền xem trang này".
+- **Khách:** đặt hoa phải đăng nhập, form giao hoa điền sẵn họ tên. Trang `/my-orders` liệt kê đơn của mình,
+  bên dưới có form đổi mật khẩu (bài tập về nhà).
+- **Chủ tiệm:** `/admin/products` thêm, sửa, xóa mẫu hoa (hoa đã có trong đơn thì server không cho xóa);
+  `/admin/orders` lọc đơn theo trạng thái và đổi trạng thái ngay trong bảng. Đơn đã hủy thì ô trạng thái bị khóa.
+
+## Thư mục `src`
 
 ```text
-├── public/
-│   ├── data/products.json   # Lab 4: Dữ liệu JSON giả lập API hoa tươi
-│   └── images/              # Bộ ảnh chụp hoa tươi thật
-├── playground/
-│   ├── es6.ts               # Lab 2: Thực hành 9 chủ đề cú pháp ES6+
-│   └── test-cart.ts         # Lab 2: Kiểm thử hàm giỏ hàng & lọc hoa
-└── src/
-    ├── components/
-    │   ├── Layout.tsx       # Lab 4: Khung giao diện chung (Header + Outlet + Footer)
-    │   ├── Header.tsx       # Thanh điều hướng NavLink & Link giỏ hàng
-    │   ├── Banner.tsx       # Khối khuyến mãi hoa tươi
-    │   ├── CategoryList.tsx # Danh sách chip danh mục hoa
-    │   ├── SearchBar.tsx    # Thanh tìm kiếm, lọc & sắp xếp có kiểm soát
-    │   ├── ProductCard.tsx  # Thẻ sản phẩm liên kết trang chi tiết + thêm giỏ
-    │   ├── ProductList.tsx  # Lưới sản phẩm & trạng thái rỗng
-    │   └── Footer.tsx       # Chân trang
-    ├── context/             # Lab 4: CartContext & lưu trữ localStorage
-    ├── hooks/               # Lab 4: Custom hook useCart
-    ├── pages/               # Lab 4: HomePage, ProductDetailPage, CategoryPage, CartPage, AboutPage, NotFoundPage
-    ├── services/            # Lab 4: productService (fetch /data/products.json)
-    ├── data/products.ts
-    └── utils/               # format.ts, product.ts, cart.ts
+components/   Header, Banner, SearchBar, ProductCard, Pagination, OrderTable,
+              RequireAuth, ChangePasswordForm, AdminTabs ...
+context/      CartContext (giỏ hoa), AuthContext (người đang đăng nhập)
+hooks/        useCart, useAuth, useProductFilters (bộ lọc trên URL), useDebouncedValue,
+              useLowStock, useRemote (gọi API kèm trạng thái đang tải / lỗi)
+pages/        trang cho khách; pages/admin/ cho chủ tiệm
+services/     api.ts (axios + interceptor), productService, orderService, authService
+types/        kiểu dữ liệu trả về từ API
+utils/        định dạng giá, lọc hoa, hàm giỏ hàng (từ Lab 2)
 ```
 
-## Khởi chạy dự án
+## Kết quả npm audit
 
-```bash
-npm install
-npm run dev
-```
+Ngày kiểm tra: 2026-12-17 (Node.js 24.19.0, npm 11.17.0), chạy `npm audit` trong thư mục front-end.
+
+- Quét 126 gói (36 gói chạy thật, 91 gói dev): **found 0 vulnerabilities**, không có mức nào từ low tới critical.
+- Không phải nâng hay gỡ thư viện nào. Lần sau có cảnh báo thì thử `npm audit fix`, rồi chạy lại
+  `npm run build` và bấm thử các trang chính.
