@@ -1014,6 +1014,10 @@ main {
   color: var(--sage-muted);
 }
 
+.recap-card p span {
+  white-space: nowrap; /* giá giữ trên một dòng, tên hoa dài thì tên tự xuống dòng */
+}
+
 .recap-card .recap-total {
   padding-top: 0.75rem;
   border-top: 1px solid var(--stone-line);
@@ -1204,4 +1208,180 @@ main {
 .btn-ghost:hover {
   background: #eef1ee;
   border-color: var(--moss-deep);
+}
+
+/* == Chức năng làm thêm: hoa yêu thích, hẹn ngày giao, tự hủy / mua lại == */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.product-card {
+  position: relative;
+}
+
+.heart-toggle {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 2.375rem;
+  height: 2.375rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--stone-line);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--rose-antique);
+  cursor: pointer;
+  transition: background 200ms, transform 200ms;
+}
+
+.heart-toggle svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.heart-toggle[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+.heart-toggle:hover {
+  background: #fff1f2;
+}
+
+.heart-toggle:active {
+  transform: scale(0.92);
+}
+
+.heart-toggle:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.heart-toggle:focus-visible,
+.today-toggle:focus-visible,
+.text-action:focus-visible {
+  outline: 2px solid var(--moss-deep);
+  outline-offset: 2px;
+}
+
+/* trang chi tiết: nút có chữ, đứng cạnh nút Mua ngay */
+.heart-toggle.heart-wide {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0.6875rem 1.125rem;
+  border-color: var(--rose-antique);
+  border-radius: 0.125rem;
+  background: none;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.heart-toggle.heart-wide[aria-pressed="true"] {
+  background: #fff1f2;
+}
+
+.favorites-grid {
+  margin-bottom: 3.5rem;
+}
+
+.form-subhead {
+  font-size: 1.375rem;
+  font-weight: 600;
+  padding-top: 1rem;
+  border-top: 1px solid var(--stone-line);
+}
+
+.delivery-when {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.125rem;
+}
+
+.delivery-form select,
+.delivery-form .char-count {
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.char-count {
+  align-self: flex-end;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.slot-line {
+  display: block;
+  margin-top: 0.125rem;
+  font-size: 0.75rem;
+  color: var(--sage-muted);
+}
+
+.due-today {
+  color: var(--rose-antique);
+  font-weight: 600;
+}
+
+.text-action-moss {
+  color: var(--moss-mid);
+}
+
+.text-action:disabled {
+  opacity: 0.45;
+  cursor: wait;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.filter-bar .filter-line {
+  margin-bottom: 0;
+}
+
+.today-toggle {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--stone-line);
+  border-radius: 1.25rem;
+  background: var(--paper);
+  color: var(--moss-mid);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.today-toggle[aria-pressed="true"] {
+  background: var(--moss-deep);
+  border-color: var(--moss-deep);
+  color: #fff;
+}
+
+.bag-notice {
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 40rem) {
+  .delivery-when {
+    grid-template-columns: 1fr;
+  }
 }

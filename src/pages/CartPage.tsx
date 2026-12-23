@@ -1,9 +1,11 @@
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { useCart } from "../hooks/useCart";
 import { formatPrice } from "../utils/format";
 
 export default function CartPage() {
   const { items, total, setQuantity, removeItem, emptyCart } = useCart();
+  // lời nhắn từ nút "Mua lại" ở trang đơn của tôi
+  const notice: string | undefined = useLocation().state?.notice;
 
   if (!items.length) {
     return (
@@ -20,6 +22,11 @@ export default function CartPage() {
   return (
     <div className="container">
       <h2 className="block-heading">Giỏ hoa của bạn</h2>
+      {notice && (
+        <p className="note-ok form-alert bag-notice" role="status">
+          {notice}
+        </p>
+      )}
 
       <div className="bag-layout">
         <div className="tbl-scroll">

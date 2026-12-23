@@ -2,6 +2,8 @@ import { Link, useParams } from "react-router";
 import OrderTable from "../components/OrderTable";
 import { useRemote } from "../hooks/useRemote";
 import { describeStatus, fetchOrder } from "../services/orderService";
+import { slotLabel } from "../utils/delivery";
+import { formatDay } from "../utils/format";
 
 export default function OrderSuccessPage() {
   const { id = "" } = useParams();
@@ -24,8 +26,10 @@ export default function OrderSuccessPage() {
     ["Người nhận", order.customerName],
     ["Số điện thoại", order.phone],
     ["Địa chỉ", order.address],
+    ["Hẹn giao", `${formatDay(order.deliveryDate)}, ${slotLabel(order.deliverySlot)}`],
     ["Trạng thái", describeStatus(order.status)],
   ];
+  if (order.cardMessage) recipient.push(["Lời nhắn trên thiệp", order.cardMessage]);
 
   return (
     <div className="container thanks-page">

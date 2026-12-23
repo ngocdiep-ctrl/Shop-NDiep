@@ -44,18 +44,52 @@ Kiểm tra trước khi nộp: `npm run lint` (oxlint) và `npm run build`.
 - **Chủ tiệm:** `/admin/products` thêm, sửa, xóa mẫu hoa (hoa đã có trong đơn thì server không cho xóa);
   `/admin/orders` lọc đơn theo trạng thái và đổi trạng thái ngay trong bảng. Đơn đã hủy thì ô trạng thái bị khóa.
 
+## Chức năng làm thêm (ngoài các buổi lab)
+
+Ba chức năng dưới đây cần back-end Shop-NDiep-server bản mới (có bảng `favorites` và các cột hẹn giao).
+CSDL cũ từ Lab 8 thì chạy file `database/migrations/2026-12-24-chuc-nang-them.sql` bên server, cách làm ghi trong README của server.
+
+### 1. Hoa yêu thích
+
+Mỗi thẻ hoa có nút trái tim ở góc ảnh, trang chi tiết có nút "Yêu thích" cạnh nút Mua ngay.
+Nút dùng `aria-pressed` nên trình đọc màn hình đọc được đang bật hay tắt. Khách chưa đăng nhập bấm tim thì được đưa sang
+`/login`, đăng nhập hoặc đăng ký xong quay về đúng trang đang xem.
+
+`FavoritesContext` chỉ giữ danh sách id mẫu hoa đã thả tim, tải một lần mỗi khi đổi người đăng nhập.
+Kết quả tải gắn kèm id người dùng, nên đăng xuất xong không còn thấy tim của người trước. Trên thanh tài khoản có liên kết
+"Yêu thích (số mẫu)" dẫn tới trang `/favorites`. Bỏ tim ngay trên trang đó thì thẻ hoa biến mất luôn,
+chưa thả tim mẫu nào thì trang hiện lời hướng dẫn và liên kết về bộ sưu tập.
+
+### 2. Hẹn ngày giao và lời nhắn thiệp
+
+Form đặt hoa có thêm ô chọn ngày (từ hôm nay đến 30 ngày sau), ô khung giờ (sáng 8h đến 12h, chiều 13h đến 17h,
+tối 18h đến 21h) và ô lời nhắn viết lên thiệp có bộ đếm ký tự, tối đa 200. Chọn ngày hôm nay thì khung giờ đã bắt đầu
+bị khóa và ghi "(đã qua)". Sau 18h thì ngày sớm nhất tự chuyển sang ngày mai. Giờ luôn tính theo giờ Việt Nam
+(`src/utils/delivery.ts`), máy khách đặt múi giờ khác cũng không lệch. Server vẫn kiểm tra lại cùng luật này.
+
+Trang cảm ơn hiện ngày giờ hẹn và lời nhắn, trang "Đơn của tôi" có thêm cột Hẹn giao.
+Trang quản trị đơn có cột Hẹn giao (đơn giao trong hôm nay tô màu hồng) và nút "Giao hôm nay" để lọc nhanh,
+dùng chung được với ô lọc trạng thái.
+
+### 3. Tự hủy đơn và mua lại
+
+Ở "Đơn của tôi", đơn đang chờ xác nhận có nút "Hủy đơn". Bấm vào sẽ hỏi lại một lần, đồng ý thì gọi
+`PATCH /api/orders/:id/cancel` và tải lại bảng. Đơn nào cũng có nút "Mua lại": trang lấy giá và tồn kho hiện tại của
+từng mẫu trong đơn, bỏ vào giỏ phần tiệm còn bán được (không vượt tồn kho, có tính cả số đang nằm sẵn trong giỏ),
+rồi chuyển sang giỏ hàng kèm dòng báo mẫu nào bị bỏ qua hoặc thiếu số lượng. Không thêm được mẫu nào thì ở lại trang và báo lý do.
+
 ## Thư mục `src`
 
 ```text
 components/   Header, Banner, SearchBar, ProductCard, Pagination, OrderTable,
-              RequireAuth, ChangePasswordForm, AdminTabs ...
-context/      CartContext (giỏ hoa), AuthContext (người đang đăng nhập)
-hooks/        useCart, useAuth, useProductFilters (bộ lọc trên URL), useDebouncedValue,
+              RequireAuth, ChangePasswordForm, AdminTabs, FavoriteButton ...
+context/      CartContext (giỏ hoa), AuthContext (người đang đăng nhập), FavoritesContext (hoa đã thả tim)
+hooks/        useCart, useAuth, useFavorites, useProductFilters (bộ lọc trên URL), useDebouncedValue,
               useLowStock, useRemote (gọi API kèm trạng thái đang tải / lỗi)
 pages/        trang cho khách; pages/admin/ cho chủ tiệm
-services/     api.ts (axios + interceptor), productService, orderService, authService
+services/     api.ts (axios + interceptor), productService, orderService, authService, favoriteService
 types/        kiểu dữ liệu trả về từ API
-utils/        định dạng giá, lọc hoa, hàm giỏ hàng (từ Lab 2)
+utils/        định dạng giá và ngày, lọc hoa, hàm giỏ hàng (từ Lab 2), luật hẹn giờ giao (delivery.ts)
 ```
 
 ## Kết quả npm audit

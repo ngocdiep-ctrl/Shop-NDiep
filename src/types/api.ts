@@ -34,6 +34,9 @@ export interface OrderInput {
   customerName: string;
   phone: string;
   address: string;
+  deliveryDate: string; // "YYYY-MM-DD"
+  deliverySlot: string;
+  cardMessage: string;
   items: Pick<OrderLine, "productId" | "quantity">[];
 }
 
@@ -42,6 +45,9 @@ export interface Order {
   customerName: string;
   phone: string;
   address: string;
+  deliveryDate: string;
+  deliverySlot: string;
+  cardMessage: string | null;
   total: number;
   status: string;
   createdAt: string;

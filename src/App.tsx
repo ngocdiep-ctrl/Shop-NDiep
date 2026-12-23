@@ -5,6 +5,7 @@ import AboutPage from "./pages/AboutPage";
 import CartPage from "./pages/CartPage";
 import CategoryPage from "./pages/CategoryPage";
 import CheckoutPage from "./pages/CheckoutPage";
+import FavoritesPage from "./pages/FavoritesPage";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
 import RequireAuth from "./components/RequireAuth";
@@ -31,6 +32,7 @@ const memberPages = [
   { path: "checkout", page: <CheckoutPage /> },
   { path: "orders/:id", page: <OrderSuccessPage /> },
   { path: "my-orders", page: <MyOrdersPage /> },
+  { path: "favorites", page: <FavoritesPage /> },
 ];
 
 // chỉ quản trị viên

@@ -4,13 +4,17 @@ import AdminTabs from "../../components/AdminTabs";
 import { useRemote } from "../../hooks/useRemote";
 import { getErrorMessage } from "../../services/api";
 import { describeStatus, fetchAllOrders, ORDER_STATUSES, setOrderStatus } from "../../services/orderService";
-import { formatPrice } from "../../utils/format";
+import { shopClock, slotLabel } from "../../utils/delivery";
+import { formatDay, formatPrice } from "../../utils/format";
 
 export default function AdminOrdersPage() {
   const [filter, setFilter] = useState("");
+  const [todayOnly, setTodayOnly] = useState(false); // nút "Giao hôm nay"
+  const { today } = shopClock();
+  const day = todayOnly ? today : "";
   const [round, setRound] = useState(0); // tăng lên để tải lại danh sách
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
-  const { data: orders, error, loading } = useRemote(`${filter}|${round}`, () => fetchAllOrders(filter));
+  const { data: orders, error, loading } = useRemote(`${filter}|${day}|${round}`, () => fetchAllOrders(filter, day));
 
   const change = async (id: number, status: string) => {
     try {
@@ -26,17 +30,27 @@ export default function AdminOrdersPage() {
     <div className="container">
       <h2 className="page-heading">Quản trị đơn hàng</h2>
       <AdminTabs />
-      <label className="filter-line">
-        Lọc trạng thái
-        <select value={filter} onChange={(e) => setFilter(e.target.value)}>
-          <option value="">Tất cả</option>
-          {ORDER_STATUSES.map((s) => (
-            <option key={s} value={s}>
-              {describeStatus(s)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <div className="filter-bar">
+        <label className="filter-line">
+          Lọc trạng thái
+          <select value={filter} onChange={(e) => setFilter(e.target.value)}>
+            <option value="">Tất cả</option>
+            {ORDER_STATUSES.map((s) => (
+              <option key={s} value={s}>
+                {describeStatus(s)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button
+          type="button"
+          className="today-toggle"
+          aria-pressed={todayOnly}
+          onClick={() => setTodayOnly((on) => !on)}
+        >
+          Giao hôm nay ({formatDay(today)})
+        </button>
+      </div>
       {note && (
         <p className={note.ok ? "note-ok form-alert" : "error form-alert"} role={note.ok ? "status" : "alert"}>
           {note.text}
@@ -44,7 +58,7 @@ export default function AdminOrdersPage() {
       )}
       {error && <p className="status error">{error}</p>}
       {loading && !orders && <p className="status">Đang tải đơn hàng...</p>}
-      {orders && !orders.length && <p className="empty">Không có đơn nào ở trạng thái này.</p>}
+      {orders && !orders.length && <p className="empty">Không có đơn nào khớp bộ lọc.</p>}
       {!!orders?.length && (
         <div className="tbl-scroll">
           <table className="ledger-table">
@@ -52,6 +66,7 @@ export default function AdminOrdersPage() {
               <tr>
                 <th>Mã đơn</th>
                 <th>Ngày đặt</th>
+                <th>Hẹn giao</th>
                 <th>Tổng tiền</th>
                 <th>Trạng thái</th>
               </tr>
@@ -63,6 +78,10 @@ export default function AdminOrdersPage() {
                     <Link to={`/orders/${o.id}`}>#{o.id}</Link>
                   </td>
                   <td>{new Date(o.createdAt).toLocaleString("vi-VN")}</td>
+                  <td className={o.deliveryDate === today ? "due-today" : undefined}>
+                    {formatDay(o.deliveryDate)}
+                    <small className="slot-line">{slotLabel(o.deliverySlot)}</small>
+                  </td>
                   <td className="row-amount">{formatPrice(o.total)}</td>
                   <td>
                     <select

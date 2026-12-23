@@ -1,10 +1,12 @@
 import { Link, NavLink } from "react-router";
 import { useAuth } from "../hooks/useAuth";
 import { useCart } from "../hooks/useCart";
+import { useFavorites } from "../hooks/useFavorites";
 
 export default function Header() {
   const { count } = useCart();
   const { user, signOut } = useAuth();
+  const { ids } = useFavorites();
 
   return (
     <header className="header">
@@ -26,6 +28,7 @@ export default function Header() {
             {user ? (
               <>
                 <span className="greeting">Chào, {user.fullName}</span>
+                <NavLink to="/favorites">Yêu thích ({ids.size})</NavLink>
                 <NavLink to="/my-orders">Đơn của tôi</NavLink>
                 {user.role === "admin" && <NavLink to="/admin/products">Quản trị</NavLink>}
                 <button type="button" className="text-action" onClick={signOut}>

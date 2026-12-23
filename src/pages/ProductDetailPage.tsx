@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
+import FavoriteButton from "../components/FavoriteButton";
 import ProductList from "../components/ProductList";
 import type { Product } from "../data/products";
 import { useCart } from "../hooks/useCart";
@@ -83,9 +84,13 @@ function DetailView({ product, related }: { product: Product; related: Product[]
               <button type="button" className="btn" onClick={buyNow}>
                 Mua ngay
               </button>
+              <FavoriteButton product={product} withText />
             </div>
           ) : (
-            <span className="soldout-pill">Hết hàng</span>
+            <div className="stem-actions">
+              <span className="soldout-pill">Hết hàng</span>
+              <FavoriteButton product={product} withText />
+            </div>
           )}
         </div>
       </div>

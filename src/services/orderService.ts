@@ -13,6 +13,8 @@ export async function fetchOrder(id: number): Promise<Order> {
 
 export interface OrderSummary {
   id: number;
+  deliveryDate: string;
+  deliverySlot: string;
   total: number;
   status: string;
   createdAt: string;
@@ -29,9 +31,16 @@ export async function fetchMyOrders(): Promise<OrderSummary[]> {
   return data;
 }
 
-export async function fetchAllOrders(status = ""): Promise<AdminOrder[]> {
-  const { data } = await api.get<AdminOrder[]>("/orders", { params: status ? { status } : {} });
+// bộ lọc nào bỏ trống thì không gửi lên
+export async function fetchAllOrders(status = "", deliveryDate = ""): Promise<AdminOrder[]> {
+  const params = { status: status || undefined, deliveryDate: deliveryDate || undefined };
+  const { data } = await api.get<AdminOrder[]>("/orders", { params });
   return data;
+}
+
+// Khách tự hủy đơn của mình khi tiệm chưa xác nhận
+export async function cancelOrder(id: number): Promise<void> {
+  await api.patch(`/orders/${id}/cancel`);
 }
 
 export async function setOrderStatus(id: number, status: string): Promise<void> {
